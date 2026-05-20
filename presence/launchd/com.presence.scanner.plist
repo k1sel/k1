@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Presence Monitor — launchd service (macOS)
+
+  Runs the presence scanner every 90 seconds.
+  Managed by launchd — auto-restarts on failure.
+
+  Install:
+    cp launchd/com.presence.scanner.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.presence.scanner.plist
+
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.presence.scanner.plist
+    rm ~/Library/LaunchAgents/com.presence.scanner.plist
+
+  IMPORTANT: Edit WorkingDirectory and ProgramArguments to match your paths.
+-->
+<plist version="1.0">
+<dict>
+    <!-- Unique service label -->
+    <key>Label</key>
+    <string>com.presence.scanner</string>
+
+    <!-- Command to run — adjust paths to your environment -->
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Use the Python from your virtual environment -->
+        <string>/Users/YOURUSER/presence/.venv/bin/python</string>
+        <string>main.py</string>
+        <string>daemon</string>
+        <string>--interval</string>
+        <string>90</string>
+    </array>
+
+    <!-- Working directory — must contain main.py and .env -->
+    <key>WorkingDirectory</key>
+    <string>/Users/YOURUSER/presence</string>
+
+    <!-- Run at load time and keep running -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <!-- Only keep alive if the process exits cleanly (not crashed) -->
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <!-- Throttle restarts if daemon exits repeatedly -->
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- Log files -->
+    <key>StandardOutPath</key>
+    <string>/Users/YOURUSER/presence/logs/daemon.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOURUSER/presence/logs/daemon.err.log</string>
+
+    <!-- Low priority — don't impact interactive use -->
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <!-- Environment variables (supplement .env file) -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+        <!-- Uncomment to force mock mode for testing -->
+        <!-- <key>MOCK_MODE</key> <string>false</string> -->
+    </dict>
+</dict>
+</plist>

@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────────
+# Apartment Presence Detection — Main Configuration
+# Override individual values with environment variables in .env
+# ─────────────────────────────────────────────────────────────────
+
+router:
+  host: "192.168.50.1"         # ASUS Merlin default gateway
+  ssh_port: 22
+  ssh_user: "admin"
+  connect_timeout_seconds: 10
+  command_timeout_seconds: 8
+  # SSH key path — override with ROUTER_SSH_KEY env var
+  ssh_key: "~/.ssh/id_ed25519_asus"
+
+polling:
+  interval_seconds: 90          # polling interval (min: 60 to protect router)
+  max_retries: 3
+  retry_delay_seconds: 15
+  # If router is unreachable for this many consecutive polls, send an alert
+  outage_alert_threshold: 3
+
+presence:
+  # Confidence score above this = OCCUPIED
+  occupied_threshold: 65
+  # Confidence score below this = EMPTY
+  empty_threshold: 30
+
+  # Absence decay: minutes → penalty applied to confidence score
+  absence_decay:
+    - minutes: 5
+      penalty: 30
+    - minutes: 15
+      penalty: 50
+    - minutes: 30
+      penalty: 70
+
+  # Router reboot guard: if uptime < this, state = UNKNOWN
+  reboot_guard_seconds: 180
+
+  # ARP-only devices count at half weight
+  arp_only_discount: 0.5
+
+alerts:
+  unknown_device:
+    # Alert if unknown device has been on network longer than:
+    persist_minutes: 10
+    # Re-alert interval for persisting unknown device:
+    repeat_interval_minutes: 30
+
+  rate_limit_seconds: 60         # global minimum between same-type alerts
+
+  telegram:
+    min_severity: "info"         # info | warning | critical
+    # Set token + chat_id in .env — never in this file
+
+  macos:
+    enabled: true
+    min_severity: "warning"
+
+heatmap:
+  # Apartment dimensions in meters
+  width_m: 10.0
+  height_m: 8.0
+  resolution: 0.1               # grid cell size in meters
+  rssi_min: -90.0               # floor dBm for colormap
+  rssi_max: -30.0               # ceiling dBm for colormap
+  colormap: "RdYlGn"            # Red=weak, Green=strong
+
+  # Router location in apartment (meters from origin)
+  # Set to null to disable router marker on heatmap
+  router_position:
+    x: 2.0
+    y: 6.5
+
+storage:
+  db_path: "database/presence.db"
+  log_dir: "logs"
+  # Auto-prune data older than this many days
+  prune_days: 30
+  # Rotate log files
+  log_max_bytes: 10485760       # 10 MB
+  log_backup_count: 5

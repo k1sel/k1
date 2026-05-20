@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────
+# Known Devices Registry
+#
+# This file seeds the SQLite database with your trusted devices.
+# Edit it to add your own devices, then run:
+#   python main.py scan-now    (loads on first run)
+# Or reload at any time:
+#   python main.py mark-known <mac> --alias "Name" --type phone
+#
+# device_type values:
+#   phone | laptop | watch | tablet | tv | smart_home |
+#   router | printer | game_console | other | unknown
+#
+# presence_weight: contribution to occupancy confidence (0-100)
+#   phone:  40  (strongest signal of human presence)
+#   laptop: 30  (strong, but could be left home)
+#   watch:  20  (follows the person closely)
+#   tablet: 15  (often left at home)
+#   tv:      0  (not a presence indicator)
+#
+# trust values: trusted | unknown | blocked
+# ─────────────────────────────────────────────────────────────────
+
+devices:
+
+  # ── YOUR devices — replace with real MAC addresses ─────────────
+
+  - mac: "aa:bb:cc:11:22:33"
+    alias: "Alex iPhone"
+    owner: "Alex"
+    device_type: "phone"
+    trust: "trusted"
+    presence_weight: 40
+    notes: "Primary presence indicator"
+
+  - mac: "aa:bb:cc:44:55:66"
+    alias: "Alex MacBook Pro"
+    owner: "Alex"
+    device_type: "laptop"
+    trust: "trusted"
+    presence_weight: 30
+    notes: "Sometimes left home — secondary indicator"
+
+  - mac: "aa:bb:cc:77:88:99"
+    alias: "Alex Apple Watch"
+    owner: "Alex"
+    device_type: "watch"
+    trust: "trusted"
+    presence_weight: 20
+    notes: "Ultra Watch — stays with person"
+
+  # ── Home infrastructure (trusted but 0 weight) ─────────────────
+
+  - mac: "11:22:33:44:55:00"
+    alias: "Living Room TV"
+    device_type: "tv"
+    trust: "trusted"
+    presence_weight: 0
+    notes: "Samsung Smart TV"
+
+  - mac: "11:22:33:44:55:01"
+    alias: "Roku Stick"
+    device_type: "tv"
+    trust: "trusted"
+    presence_weight: 0
+
+  # ── How to find your MAC addresses ─────────────────────────────
+  # iPhone/iPad:   Settings → General → About → Wi-Fi Address
+  # Mac:           System Preferences → Network → Wi-Fi → Details → Hardware
+  # Apple Watch:   Settings → General → About → Wi-Fi Address
+  # Any device:    Run 'python main.py scan-now' and look for the device
+  #                in the output, then run 'python main.py mark-known <mac>'

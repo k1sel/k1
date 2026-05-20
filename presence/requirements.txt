@@ -1,0 +1,34 @@
+# ─── Core dependencies ────────────────────────────────────────────────────────
+# SSH connectivity to ASUS router
+paramiko>=3.3.0
+
+# HTTP requests (Telegram API, ASUS HTTP API fallback)
+requests>=2.31.0
+
+# YAML configuration files
+PyYAML>=6.0.1
+
+# CLI framework
+click>=8.1.7
+
+# Rich terminal output (tables, panels, progress)
+rich>=13.7.0
+
+# Environment variable loading (.env file)
+python-dotenv>=1.0.0
+
+# ─── Heatmap dependencies ─────────────────────────────────────────────────────
+# Matrix operations and interpolation
+numpy>=1.26.0
+scipy>=1.11.0
+
+# Plotting
+matplotlib>=3.8.0
+
+# ─── Optional: faster MAC vendor lookup ───────────────────────────────────────
+# Provides accurate OUI/vendor lookup without network calls
+# mac-vendor-lookup>=0.1.11
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-cov>=4.1.0

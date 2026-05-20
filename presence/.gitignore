@@ -1,0 +1,39 @@
+# Secrets — NEVER commit
+.env
+*.pem
+*.key
+id_*
+
+# Database (local only)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+
+# Logs
+logs/*.log
+logs/*.out.log
+logs/*.err.log
+logs/report_*.json
+
+# Heatmap output
+heatmap/output/*.png
+heatmap/output/*.jpg
+heatmap/output/*.svg
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# macOS
+.DS_Store
+*.swp
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
